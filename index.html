@@ -275,6 +275,31 @@
       main { padding-top: 28px; }
       .card { padding: 20px; }
     }
+
+    /* Seção inicial em tela cheia */
+    html, body { overflow-x: clip; }
+    #inicio > .hero {
+      margin: -48px calc(50% - 50vw) 0; border-radius: 0;
+      min-height: calc(100svh - var(--head-h, 110px));
+      padding-inline: max(20px, calc((100vw - 1060px) / 2));
+      padding-top: clamp(32px, 6vh, 72px);
+    }
+    #inicio > .hero > div:first-child { max-width: min(600px, 52vw); }
+    @media (min-width: 1500px) {
+      #inicio > .hero h1 { font-size: 3.8rem; }
+      #inicio > .hero > div:first-child { max-width: 680px; }
+    }
+    @media (min-width: 721px) and (max-width: 1100px) and (orientation: portrait) {
+      #inicio > .hero {
+        min-height: 0; padding-top: 62vw; align-items: start;
+        background: linear-gradient(180deg, rgba(31,17,4,0) 0, rgba(31,17,4,0) calc(62vw - 90px), #1f1104 calc(62vw + 10px)), var(--banner) 85% 0 / 125% auto no-repeat, #1f1104;
+      }
+      #inicio > .hero > div:first-child { max-width: 640px; }
+    }
+    @media (max-width: 720px) {
+      #inicio > .hero { margin-top: -28px; min-height: 0; padding-top: 78vw; }
+      #inicio > .hero > div:first-child { max-width: none; }
+    }
     /* Simulador de bolsa */
     .bolsa-panel { margin-top: 16px; }
     .bolsa { display: grid; grid-template-columns: 1.4fr .6fr; gap: 28px; align-items: start; margin-top: 8px; }
@@ -1195,6 +1220,9 @@
     var toTop = $("#toTop");
     window.addEventListener("scroll", function () { toTop.hidden = window.scrollY < 500; }, { passive: true });
     toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+    function setHeadH() { var m = document.querySelector("main"); document.documentElement.style.setProperty("--head-h", Math.round(m.getBoundingClientRect().top + window.scrollY) + "px"); }
+    setHeadH(); window.addEventListener("resize", setHeadH);
 
     /* Acessibilidade */
     var scale = 1;
